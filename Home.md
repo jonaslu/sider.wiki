@@ -1,1 +1,1 @@
-Recipes
+How to copy a redis database [without having the dump.rdb file](Redis-replication)
