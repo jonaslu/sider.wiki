@@ -18,6 +18,10 @@ If you know the dump contains a create database & use database commands first - 
 When the import is done, shut down sider with ctrl+c and voilá! The import is now stored away safely as a snapshot.
 
 # If you have the rights to run pg_dump
+With the empty sider snapshot, simply pipe in the output to pqsl (using the -C pg_dump command to create the database).
+`pg_dump -h localhost -p 5433 -U postgres -C shakespeare | psql -h localhost -U postgres`
 
 # Nice to have
 If you have pv installed, you can get some gauge on the progress of the download.
+
+Also you can enable compression on pg_dump on the server (add how to).
