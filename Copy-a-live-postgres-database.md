@@ -3,10 +3,21 @@ Being able to import a .sql would have been nice, but there's one problem. Datab
 
 So instead of trying to bend sider into something it's not made to do (knowing syntaxes of individual database - and knowing in detail how the dumps works) you get the second best thing - an empty database where you can import to your hearts content and then save it off as a snapshot for future uses.
 
-# First - there was the empty snapshot
+# First - create an empty snapshot to fill with the dump
 Start sider with an empty snapshot: `sider snapshot add -e postgres <snapshot-name>`
 
-# There's a .sql dump out there
+Let it run and follow one of the two steps below:
+
+# Either - there is no .sql dump but you have the rights to run pg_dump
+With the empty sider snapshot, simply pipe in the output to pqsl (using the -C pg_dump command to create the database).
+`pg_dump -h localhost -p 5433 -U postgres -C shakespeare | psql -h localhost -U postgres`
+
+When done shut down the sider snapshot with ctrl+c.
+
+If you have pv installed, you can get some gauge on the progress of the download.
+Also you can enable compression on pg_dump on the server (add how to).
+
+# Or - there's a .sql dump out there
 If you know the dump does not have a create database statement first in the file you need to do it yourself first against the now empty sider snapshot:
 `createdb -h localhost -U <postgres-user> <database-name>`
 Then import the dump
@@ -17,11 +28,3 @@ If you know the dump contains a create database & use database commands first - 
 
 When the import is done, shut down sider with ctrl+c and voilá! The import is now stored away safely as a snapshot.
 
-# If you have the rights to run pg_dump
-With the empty sider snapshot, simply pipe in the output to pqsl (using the -C pg_dump command to create the database).
-`pg_dump -h localhost -p 5433 -U postgres -C shakespeare | psql -h localhost -U postgres`
-
-# Nice to have
-If you have pv installed, you can get some gauge on the progress of the download.
-
-Also you can enable compression on pg_dump on the server (add how to).
