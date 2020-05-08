@@ -28,7 +28,7 @@ is replaced by sider db clone and
 sider db start.
 
 To run it:
-`npx
+`sider migrate`
 
 ## v0.0.1 -> v0.0.2
 **What changed**: Port is no longer included in the db path, but stored as a config parameter.
