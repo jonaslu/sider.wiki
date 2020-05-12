@@ -1,7 +1,7 @@
 # V1.0.0
 
 ## Overview
-Major rewrite of the internals, comamnds and storage format. Needs a migration when updating (supplied in the upgrade process).
+Major rewrite of the internals, commands and storage format. Needs a migration when updating (supplied in the upgrade process).
 
 ## Commands
 `sider db start` is split into two commands: `sider db clone` and `sider db start`.
