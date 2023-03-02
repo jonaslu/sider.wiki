@@ -31,3 +31,34 @@ commanderjs has been ditched for a home-grown solution.
 cli-table has been ditched for a dynamic home-grown solution.
 tabtab has been replaced by a pure bash solution.
 
+# V0.0.8
+Adding tab-tab completion
+
+# V0.0.7
+Fixing npm audit warnings
+
+# V0.0.6
+Adding mariadb support
+
+# V0.0.5
+Add start with empty database
+
+# V0.0.4
+Adding sider db eject
+
+# V0.0.3
+Bugfix: .siderrc was not actually read
+
+# V0.0.2
+Port is no longer included in the db path, but stored as a config parameter.
+
+Make listing of settings optional via `sider db list -s`.
+Add sider db and engine setconf, getconf and remconf for setting settings.
+Add option to persist settings when starting a db.
+Adding postgres as a new database type.
+
+## Manual migration needed
+In the unlikely event that you've installed V0.0.1 (not on npm) you need to manually run a migration before the rest of the migrations are run: `curl -sS https://raw.githubusercontent.com/jonaslu/sider/e32610679ac29d3d3dc7a6ebe3dea10e6457afb9/migrations/v0.0.1-v0.0.2/index.js | node`
+
+# V0.0.1
+First version
