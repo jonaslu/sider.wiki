@@ -1,4 +1,4 @@
-# v1.2.0
+# V1.2.0
 
 ## Features
 Postgres can be started without setting a password.
