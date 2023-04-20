@@ -1,24 +1,25 @@
 # V1.2.0
 
 ## Features
-Postgres can be started without setting a password.
-Add mv (rename) with tab-completion for snapshots and database.
-Improved levenshtein suggestion for misspelled engines, snapshots and dbs.
-Any migrations runs automatically on upgrade.
-Tested and works well on windows.
-Removed nconf as a dependency.
-Engines deicide if shutdown is called multiple times or not.
+* Postgres can be started without setting a password.
+* Add mv (rename) with tab-completion for snapshots and database.
+* Improved levenshtein suggestion for misspelled engines, snapshots and dbs.
+* Any migrations runs automatically on upgrade.
+* Tested and works well on windows.
+* Better support on mac.
+* Removed nconf as a dependency.
+* Engines deicide if shutdown is called multiple times or not.
 
 ## Bug fixes
-sider db list -s works again.
-Completer tab completion on sider db start -p.
-Completion works with no snapshots or dbs.
-sider engine remconf with no settings.
-Mariadb now supports version setting.
-Postgres now supports version setting.
-Be explicit about version=latest as default with sider db list -s.
-A migration for removing accidentally added synthetic properties to the snapshot/spec.json files.
-Proper ctrl+c shutdown on windows.
+* sider db list -s works again.
+* Completer tab completion on sider db start -p.
+* Completion works with no snapshots or dbs.
+* sider engine remconf with no settings.
+* Mariadb now supports version setting.
+* Postgres now supports version setting.
+* Be explicit about version=latest as default with sider db list -s.
+* A migration for removing accidentally added synthetic properties to the snapshot/spec.json files.
+* Proper ctrl+c shutdown on windows.
 
 ## Listing while adding empty snapshots
 Sider assumed there would only be valid folders inside the snapshots base-dir. But running `sider snapshot add empty` in some terminal and `sider snapshot list` in another at the same time will cause the empty snapshot to be invalid (started but not stopped = no specs.json file). Changed so that a valid snapshot is when there is a specs.conf file inside it. `sider snapshot add empty` writes out the specs.json file as the last step, so `sider snapshot list` won't see it until it shuts down cleanly.
