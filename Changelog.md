@@ -1,4 +1,5 @@
-# V1.2.0
+# V1.2.1
+(This is really v1.2.0 but I forgot to unpublish a test-version from npm in time so that version cannot be re-published).
 
 ## Features
 * Postgres can be started without setting a password.
