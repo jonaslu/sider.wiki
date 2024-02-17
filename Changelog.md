@@ -1,5 +1,6 @@
 # V1.2.2
 Make shutdown work with older and newer mariadb images.
+
 Make sorting of snapshots and dbs alphabetical on windows.
 
 # V1.2.1
